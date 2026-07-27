@@ -1,0 +1,1014 @@
+:root {
+  --bg-dark: #080a0f;
+  --bg-card: #0f172a;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --cyber-cyan: #00f0ff;
+  --cyber-magenta: #ff007f;
+  --cyber-purple: #8b5cf6;
+  --cyber-blue: #0072ce;
+  --cyber-green: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* OVERRIDE ALL DEFAULT WHITE INPUTS & BUTTONS GLOBALLY WITH CYBER STYLING */
+input, select, textarea, button {
+  font-family: inherit;
+  color-scheme: dark;
+}
+
+/* Sleek Cyberpunk Neon Buttons System */
+.cyber-btn {
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+}
+
+.cyber-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+.cyber-btn:active {
+  transform: translateY(0);
+}
+
+.cyber-btn-primary {
+  background: linear-gradient(135deg, #00f0ff 0%, #0072ce 100%) !important;
+  color: #050b14 !important;
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4) !important;
+}
+
+.cyber-btn-primary:hover {
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.7) !important;
+}
+
+.cyber-btn-secondary {
+  background: rgba(30, 41, 59, 0.8) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+.cyber-btn-secondary:hover {
+  background: rgba(51, 65, 85, 0.9) !important;
+  border-color: #00f0ff !important;
+  color: #00f0ff !important;
+}
+
+.cyber-btn-danger {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.4) !important;
+}
+
+.cyber-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.3) !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Cyberpunk Floating Rotate Badge Button */
+.cyber-rotate-badge {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid #00f0ff;
+  color: #00f0ff;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+  transition: all 0.2s ease;
+}
+
+.cyber-rotate-badge:hover {
+  transform: scale(1.18) rotate(45deg);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.9);
+  background: #00f0ff;
+  color: #050b14;
+}
+
+/* App Root Wrapper - Cyber Gaming Dark Space */
+.app-root-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 50% 0%, #1e1b4b 0%, #0f172a 50%, #030712 100%);
+  background-attachment: fixed;
+}
+
+/* Top Header & Controls Toolbar */
+.app-controls-header {
+  background: rgba(10, 15, 29, 0.94);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+  padding: 1rem 1.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+}
+
+.header-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.app-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-icon {
+  filter: drop-shadow(0 0 12px rgba(0, 240, 255, 0.8));
+}
+
+.brand-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, #00f0ff 0%, #a5b4fc 50%, #ff007f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.controls-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.control-btn-group {
+  display: flex;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 3px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 240, 255, 0.25);
+}
+
+.control-toggle-btn {
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.control-toggle-btn.active {
+  background: linear-gradient(135deg, #00f0ff 0%, #4f46e5 100%);
+  color: #050b14;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+/* Header Filters Bar */
+.header-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.search-box-container {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 360px;
+}
+
+.header-search-input {
+  width: 100%;
+  padding: 0.5rem 0.85rem 0.5rem 2.2rem;
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+  font-size: 0.82rem !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.header-search-input:focus {
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35) !important;
+}
+
+.platform-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.filter-pill {
+  padding: 0.35rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  background: rgba(51, 65, 85, 0.9);
+  color: #ffffff;
+}
+
+.filter-pill.active {
+  background: linear-gradient(135deg, #00f0ff 0%, #0072ce 100%);
+  color: #050b14;
+  border-color: #00f0ff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+.theme-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.theme-select-input {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  outline: none !important;
+  cursor: pointer;
+}
+
+.theme-select-input option {
+  background: #0f172a !important;
+  color: #fff !important;
+}
+
+.glass-doors-toggle-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.glass-doors-toggle-btn.active {
+  background: rgba(6, 182, 212, 0.25);
+  border-color: #06b6d4;
+  color: #22d3ee;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+}
+
+/* Bookcase Viewport Display */
+.bookcase-viewport-container {
+  flex: 1;
+  padding: 2rem 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.bookcase-outer-container {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.bookcase-crown {
+  height: 48px;
+  border-radius: 12px 12px 0 0;
+  border-width: 2px 2px 0 2px;
+  border-style: solid;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -4px 20px rgba(0, 240, 255, 0.2);
+}
+
+.crown-led-strip {
+  position: absolute;
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 4px;
+  box-shadow: 0 0 16px currentColor;
+}
+
+.crown-brand-plate {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(3, 7, 18, 0.95) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.5);
+  padding: 0.3rem 1.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #00f0ff;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.bookcase-cabinet-body {
+  display: flex;
+  position: relative;
+}
+
+.side-panel {
+  width: 30px;
+  border-style: solid;
+  border-width: 0 2px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9);
+}
+
+.bookcase-interior {
+  flex: 1;
+  position: relative;
+  padding: 1.5rem 1rem;
+  min-height: 550px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.9);
+}
+
+.ambient-light-glow {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* -------------------------------------------------------------
+   GLASS CABINET DOORS OVERLAY
+   ------------------------------------------------------------- */
+.glass-doors-overlay-container {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+}
+
+.glass-door {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(0, 240, 255, 0.08) 100%);
+  backdrop-filter: blur(2.5px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 0 35px rgba(255, 255, 255, 0.12), 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.door-left {
+  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px 0 0 4px;
+}
+
+.door-right {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0 4px 4px 0;
+}
+
+.glass-glare-reflection {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.08) 25%, transparent 65%);
+  pointer-events: none;
+}
+
+.door-handle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 65px;
+  background: linear-gradient(180deg, #f8fafc 0%, #475569 100%);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.9), 0 0 12px rgba(0, 240, 255, 0.6);
+  border: 1px solid #ffffff;
+}
+
+.handle-left {
+  right: 14px;
+}
+
+.handle-right {
+  left: 14px;
+}
+
+.door-hinge {
+  position: absolute;
+  width: 8px;
+  height: 24px;
+  background: #1e293b;
+  border: 1px solid #94a3b8;
+  border-radius: 2px;
+}
+
+.door-hinge.top { top: 24px; }
+.door-hinge.bottom { bottom: 24px; }
+.door-left .door-hinge { left: 0; }
+.door-right .door-hinge { right: 0; }
+
+.glass-door-seal {
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: rgba(0, 240, 255, 0.45);
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.9);
+}
+
+.floors-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Floor Unit */
+.bookcase-shelf-floor {
+  position: relative;
+  background: rgba(10, 15, 29, 0.6);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.shelf-header-toolbar {
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Shelf Interior: Wraps cases onto dynamic rows inside the same shelf floor! */
+.shelf-floor-interior {
+  min-height: 220px;
+  padding: 1.25rem 1.25rem 0.85rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap; /* Allows games to wrap onto the next row inside the same shelf floor when hitting board limits! */
+  align-items: flex-end;
+  gap: 1.1rem 0.65rem;
+  width: 100%;
+}
+
+.shelf-ledge-beam {
+  height: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+  border-top: 2px solid rgba(0, 240, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+}
+
+.bookcase-base-pedestal {
+  height: 34px;
+  border-radius: 0 0 12px 12px;
+  border-style: solid;
+  border-width: 0 2px 2px 2px;
+}
+
+/* -------------------------------------------------------------
+   PHYSICAL GAME CASE SPINES & COVERS (SLENDER 18px SPINE)
+   ------------------------------------------------------------- */
+.physical-game-case-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.physical-game-case-container:hover {
+  transform: translateY(-8px) scale(1.05);
+  z-index: 30;
+}
+
+.game-case-spine-wrapper {
+  width: 18px; /* SLENDER AUTHENTIC PHYSICAL SPINE */
+  height: 190px;
+  border-radius: 3px 0 0 3px;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.spine-top-cap {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.spine-platform-logo {
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.spine-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+  overflow: hidden;
+}
+
+.spine-title-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.spine-title-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  max-height: 130px;
+}
+
+.spine-publisher-text {
+  font-size: 0.52rem;
+  color: rgba(255, 255, 255, 0.6);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin-top: 4px;
+}
+
+.spine-bottom-cap {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Front Cover Wrapper */
+.game-case-front-wrapper {
+  width: 145px;
+  height: 205px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.front-header-banner {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-weight: 900;
+  font-size: 0.75rem;
+}
+
+.front-cover-art-box {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.front-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.front-case-glare {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+}
+
+.mastered-trophy-seal {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #f59e0b;
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+}
+
+/* Back Cover Wrapper */
+.game-case-back-wrapper {
+  width: 145px;
+  height: 205px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+}
+
+.back-header-banner {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-weight: 900;
+  font-size: 0.72rem;
+}
+
+/* -------------------------------------------------------------
+   3D INSPECTOR STAGE & 360° ROTATING BOX GEOMETRY (0°, 90°, 180°, 270°)
+   ------------------------------------------------------------- */
+.inspector-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.inspector-3d-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 14px;
+  padding: 1.75rem 1rem;
+}
+
+.box-3d-viewport {
+  width: 190px;
+  height: 260px;
+  perspective: 1000px;
+  margin: 1.5rem auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box-3d-object {
+  width: 180px;
+  height: 250px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.box-face {
+  position: absolute;
+  backface-visibility: hidden;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* 1. Front (0deg) */
+.face-front {
+  width: 180px;
+  height: 250px;
+  transform: translateZ(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.face-banner {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-weight: 900;
+  font-size: 0.82rem;
+}
+
+.face-cover-img {
+  width: 100%;
+  height: calc(100% - 28px);
+  object-fit: cover;
+}
+
+/* 2. Right Spine (90deg) */
+.face-spine {
+  width: 24px;
+  height: 250px;
+  left: 78px;
+  transform: rotateY(90deg) translateZ(90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.spine-3d-header {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.7rem;
+}
+
+.spine-3d-title {
+  flex: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.spine-3d-footer {
+  height: 24px;
+  font-size: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3. Back Face (180deg) */
+.face-back {
+  width: 180px;
+  height: 250px;
+  transform: rotateY(180deg) translateZ(12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.back-header {
+  height: 28px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.back-content {
+  padding: 0.75rem;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  flex: 1;
+}
+
+.back-synopsis {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+}
+
+.back-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.back-barcode {
+  padding: 0.5rem;
+  background: #ffffff;
+  color: #000000;
+  text-align: center;
+  font-family: monospace;
+  font-size: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.barcode-lines {
+  height: 16px;
+  width: 90%;
+  background: repeating-linear-gradient(90deg, #000 0, #000 2px, #fff 2px, #fff 4px);
+}
+
+/* 4. Left Spine (270deg) */
+.face-left-spine {
+  width: 24px;
+  height: 250px;
+  left: 78px;
+  transform: rotateY(-90deg) translateZ(90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 5. Top Plastic Cap */
+.face-top {
+  width: 180px;
+  height: 24px;
+  top: -12px;
+  transform: rotateX(90deg) translateZ(12px);
+}
+
+/* 6. Bottom Plastic Base */
+.face-bottom {
+  width: 180px;
+  height: 24px;
+  bottom: -12px;
+  transform: rotateX(-90deg) translateZ(238px);
+}
+
+/* -------------------------------------------------------------
+   FORM FIELDS & DARK GLASS INPUTS STYLING
+   ------------------------------------------------------------- */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.form-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  background: rgba(15, 23, 42, 0.9) !important;
+  border: 1px solid rgba(0, 240, 255, 0.25) !important;
+  border-radius: 8px !important;
+  padding: 0.65rem 0.85rem !important;
+  color: #ffffff !important;
+  font-size: 0.85rem !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.35) !important;
+}
+
+.form-field select option {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.input-hint {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* Modal Windows */
+.modal-backdrop-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(3, 7, 18, 0.9);
+  backdrop-filter: blur(14px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.connect-modal-card, .add-game-modal-card, .vault-modal-card, .settings-modal-card, .inspector-modal-card {
+  background: #0f172a !important;
+  border: 1px solid rgba(0, 240, 255, 0.3) !important;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(0, 240, 255, 0.15);
+  width: 100%;
+  max-width: 840px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+  color: #ffffff !important;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #94a3b8;
+  padding: 0.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+.modal-header-block {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-header-block h2 {
+  font-size: 1.35rem;
+  color: #fff;
+  margin: 0 0 6px 0;
+}
+
+.modal-header-block p {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin: 0;
+}
