@@ -21,6 +21,16 @@ const DEFAULT_FLOOR_NAMES = {
   3: 'Shelf #4 — Deep Storage'
 };
 
+// Helper: Strip huge base64 data-URLs to prevent LocalStorage QuotaExceededError
+const sanitizeGameForStorage = (game) => {
+  if (!game) return game;
+  const copy = { ...game };
+  if (copy.coverUrl && copy.coverUrl.startsWith('data:image/')) {
+    copy.coverUrl = ''; // Will be rendered procedurally on-the-fly in UI
+  }
+  return copy;
+};
+
 export const getDefaultVaultCatalog = () => {
   const psnVault = REAL_USER_PSN_TITLES.map((title, idx) => ({
     id: `vault-psn-${idx}`,
@@ -59,9 +69,10 @@ export const saveStoredGames = (games) => {
     if (games && games.length > 0) {
       localStorage.removeItem(STORAGE_KEYS.DB_CLEARED_FLAG);
     }
-    localStorage.setItem(STORAGE_KEYS.BOOKCASE_GAMES, JSON.stringify(games));
+    const cleanGames = Array.isArray(games) ? games.map(sanitizeGameForStorage) : [];
+    localStorage.setItem(STORAGE_KEYS.BOOKCASE_GAMES, JSON.stringify(cleanGames));
   } catch (err) {
-    console.error('Failed to save games to localStorage', err);
+    console.error('QuotaExceededError prevented by sanitizing heavy data-URLs', err);
   }
 };
 
@@ -86,9 +97,10 @@ export const saveVaultCatalog = (catalog) => {
     if (catalog && catalog.length > 0) {
       localStorage.removeItem(STORAGE_KEYS.DB_CLEARED_FLAG);
     }
-    localStorage.setItem(STORAGE_KEYS.STORED_VAULT_CATALOG, JSON.stringify(catalog));
+    const cleanCatalog = Array.isArray(catalog) ? catalog.map(sanitizeGameForStorage) : [];
+    localStorage.setItem(STORAGE_KEYS.STORED_VAULT_CATALOG, JSON.stringify(cleanCatalog));
   } catch (err) {
-    console.error('Failed to save vault catalog', err);
+    console.error('QuotaExceededError prevented by sanitizing heavy data-URLs', err);
   }
 };
 

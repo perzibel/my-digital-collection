@@ -57,7 +57,7 @@ export const PSN_COVER_ART_DATABASE = {
   "demon's souls": "https://media.rawg.io/media/games/6a3/6a3a411516eec28d39e3ec015a995642.jpg",
   "silent hill 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/library_600x900.jpg",
   "elden ring": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg",
-  "stellar blade": "https://media.rawg.io/media/games/0d3/0d3b6f254b1f4864190c2a29c7d42cfd.jpg",
+  "stellar blade": "https://media.rawg.io/media/games/63f/63f1737be26a2f7c00e1ec0ffbfaed38.jpg",
   "black myth: wukong": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900.jpg",
   "astro bot": "https://media.rawg.io/media/games/11f/11f592652b313ef02b1154564c76b92f.jpg",
   "the last of us part i": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/library_600x900.jpg",
@@ -66,7 +66,7 @@ export const PSN_COVER_ART_DATABASE = {
   "returnal": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1649240/library_600x900.jpg",
   "death stranding director's cut": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/library_600x900.jpg",
   "persona 5 royal": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687950/library_600x900.jpg",
-  "final fantasy vii rebirh": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2308810/library_600x900.jpg",
+  "final fantasy vii rebirth": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2308810/library_600x900.jpg",
   "final fantasy vii remake intergrade": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1462040/library_600x900.jpg",
   "tekken 8": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/library_600x900.jpg",
   "street fighter 6": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/library_600x900.jpg",
@@ -93,23 +93,23 @@ export const getPsnGameCoverUrl = (gameTitle, rawImageUrl, platform = 'PS5') => 
 
   const lower = gameTitle.toLowerCase().trim();
 
-  // Check dictionary exact match
+  // 1. Exact match
   if (PSN_COVER_ART_DATABASE[lower]) {
     return PSN_COVER_ART_DATABASE[lower];
   }
 
-  // Partial match
+  // 2. Strict partial match (only key phrases >= 5 chars to prevent wrong image mapping)
   for (const [key, url] of Object.entries(PSN_COVER_ART_DATABASE)) {
-    if (lower.includes(key) || key.includes(lower)) {
+    if (key.length >= 5 && (lower.includes(key) || key.includes(lower))) {
       return url;
     }
   }
 
-  // If raw image URL is a valid non-placeholder http link
+  // 3. Valid external URL
   if (rawImageUrl && !rawImageUrl.includes('placeholder') && rawImageUrl.startsWith('http')) {
     return rawImageUrl;
   }
 
-  // Procedurally generated crisp 600x900 cover art
+  // 4. Procedurally generated crisp 600x900 cover art
   return generateProceduralCoverDataUrl(gameTitle, platform);
 };
