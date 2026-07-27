@@ -159,7 +159,7 @@ export const saveFloorNames = (namesMap) => {
 };
 
 export const loadVaultTitle = () => {
-  return localStorage.getItem(STORAGE_KEYS.VAULT_TOP_TITLE) || 'DOR SEGAL\'S DIGITAL VAULT';
+  return localStorage.getItem(STORAGE_KEYS.VAULT_TOP_TITLE) || 'MY DIGITAL COLLECTION VAULT';
 };
 
 export const saveVaultTitle = (title) => {

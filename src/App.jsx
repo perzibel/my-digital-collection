@@ -43,7 +43,7 @@ export default function App() {
   const [viewMode, setViewMode] = useState('spine'); // 'spine' | 'front'
   const [platformFilter, setPlatformFilter] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
-  const [vaultTitle, setVaultTitle] = useState("DOR SEGAL'S DIGITAL VAULT");
+  const [vaultTitle, setVaultTitle] = useState("MY DIGITAL COLLECTION VAULT");
 
   const [shelfTheme, setShelfTheme] = useState('cyberpunkGlass');
   const [ledColor, setLedColor] = useState('#00f0ff');
@@ -128,7 +128,6 @@ export default function App() {
     setFloorsCount(newCount);
     saveFloorsCount(newCount);
 
-    // Re-assign games from removed floor to floor 0
     setGames(prev => prev.map(g => {
       if (g.floorIndex === floorIdxToRemove) {
         return { ...g, floorIndex: 0 };

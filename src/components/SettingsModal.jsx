@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { X, Settings as SettingsIcon, Save, Palette, Sun, Layers, Plus, Trash2, Edit2 } from 'lucide-react';
+import { X, Settings as SettingsIcon, Save, Palette, Sun, Layers, Plus, Trash2 } from 'lucide-react';
 
 export const SettingsModal = ({
   onClose,
-  currentVaultTitle = "DOR SEGAL'S DIGITAL VAULT",
+  currentVaultTitle = "MY DIGITAL COLLECTION VAULT",
   onSaveVaultTitle,
   floorsCount = 4,
   floorNames = {},
@@ -79,7 +79,7 @@ export const SettingsModal = ({
               type="text" 
               value={vaultTitleInput} 
               onChange={(e) => setVaultTitleInput(e.target.value)}
-              placeholder="e.g. DOR SEGAL'S DIGITAL VAULT"
+              placeholder="e.g. MY DIGITAL COLLECTION VAULT"
               required 
             />
             <span className="input-hint">Displayed on the top 3D crown plate of your bookcase.</span>

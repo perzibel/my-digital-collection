@@ -1,7 +1,7 @@
 import { getPsnGameCoverUrl } from '../utils/psnCoverResolver';
 
 export const DEFAULT_GAMES = [
-  // Floor 0 - Real Live Steam Games for User (76561198440430792)
+  // Floor 0 - Featured Steam Collection
   {
     id: 'steam-730',
     title: 'Counter-Strike 2',
@@ -13,7 +13,7 @@ export const DEFAULT_GAMES = [
     status: 'Mastered',
     publisher: 'Valve',
     releaseYear: '2023',
-    notes: 'Live Steam Data. 298.2 Hours Logged in CS2.',
+    notes: '298.2 Hours Logged in CS2.',
     coverUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_600x900.jpg',
     steamAppId: 730
   },
@@ -28,7 +28,7 @@ export const DEFAULT_GAMES = [
     status: 'Completed',
     publisher: 'Nexon',
     releaseYear: '2012',
-    notes: 'Live Steam Data. 33.7 Hours Logged.',
+    notes: '33.7 Hours Logged.',
     coverUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/216150/library_600x900.jpg',
     steamAppId: 216150
   },
@@ -43,7 +43,7 @@ export const DEFAULT_GAMES = [
     status: 'Completed',
     publisher: 'Amazon Games',
     releaseYear: '2021',
-    notes: 'Live Steam Data. 27.9 Hours Logged.',
+    notes: '27.9 Hours Logged.',
     coverUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1063730/library_600x900.jpg',
     steamAppId: 1063730
   },
@@ -58,7 +58,7 @@ export const DEFAULT_GAMES = [
     status: 'Playing',
     publisher: 'Pocketpair',
     releaseYear: '2024',
-    notes: 'Live Steam Data. 17.2 Hours Logged.',
+    notes: '17.2 Hours Logged.',
     coverUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/library_600x900.jpg',
     steamAppId: 1623730
   },
@@ -73,7 +73,7 @@ export const DEFAULT_GAMES = [
     status: 'Completed',
     publisher: 'Smilegate RPG / Amazon',
     releaseYear: '2022',
-    notes: 'Live Steam Data. 17.9 Hours Logged.',
+    notes: '17.9 Hours Logged.',
     coverUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1599340/library_600x900.jpg',
     steamAppId: 1599340
   },
@@ -88,12 +88,12 @@ export const DEFAULT_GAMES = [
     status: 'Playing',
     publisher: 'ArenaNet',
     releaseYear: '2022',
-    notes: 'Live Steam Data. 9.1 Hours Logged.',
+    notes: '9.1 Hours Logged.',
     coverUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1284210/library_600x900.jpg',
     steamAppId: 1284210
   },
 
-  // Floor 1 - Real PlayStation Owned Games with High-Res Cover Art
+  // Floor 1 - PlayStation Exclusives & Highlights
   {
     id: 'psn-real-1',
     title: 'Rise of the Ronin',
@@ -105,7 +105,7 @@ export const DEFAULT_GAMES = [
     status: 'Mastered',
     publisher: 'Koei Tecmo / Sony',
     releaseYear: '2024',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Official Collector Edition.',
     coverUrl: getPsnGameCoverUrl('Rise of the Ronin')
   },
   {
@@ -119,7 +119,7 @@ export const DEFAULT_GAMES = [
     status: 'Mastered',
     publisher: 'Square Enix',
     releaseYear: '2023',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Valisthea Campaign Completed.',
     coverUrl: getPsnGameCoverUrl('FINAL FANTASY XVI')
   },
   {
@@ -133,7 +133,7 @@ export const DEFAULT_GAMES = [
     status: 'Mastered',
     publisher: 'Insomniac Games',
     releaseYear: '2023',
-    notes: 'Real PlayStation Account Data.',
+    notes: '100% Platinum Trophy.',
     coverUrl: getPsnGameCoverUrl("Marvel's Spider-Man 2")
   },
   {
@@ -147,7 +147,7 @@ export const DEFAULT_GAMES = [
     status: 'Mastered',
     publisher: 'Sucker Punch / Sony',
     releaseYear: '2021',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Director\'s Cut Edition.',
     coverUrl: getPsnGameCoverUrl('Ghost of Tsushima')
   },
   {
@@ -161,7 +161,7 @@ export const DEFAULT_GAMES = [
     status: 'Completed',
     publisher: 'Neowiz',
     releaseYear: '2023',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Krat Story Completed.',
     coverUrl: getPsnGameCoverUrl('Lies of P')
   },
   {
@@ -175,11 +175,11 @@ export const DEFAULT_GAMES = [
     status: 'Playing',
     publisher: 'Capcom',
     releaseYear: '2024',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Arisen Campaign.',
     coverUrl: getPsnGameCoverUrl("Dragon's Dogma 2")
   },
 
-  // Floor 2 - Real PlayStation Account Heavy Hitters
+  // Floor 2 - PlayStation Heavy Hitters
   {
     id: 'psn-real-7',
     title: 'God of War Ragnarök',
@@ -191,7 +191,7 @@ export const DEFAULT_GAMES = [
     status: 'Mastered',
     publisher: 'Sony Interactive Ent.',
     releaseYear: '2022',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Nine Realms Mastered.',
     coverUrl: getPsnGameCoverUrl('God of War Ragnarök')
   },
   {
@@ -205,7 +205,7 @@ export const DEFAULT_GAMES = [
     status: 'Completed',
     publisher: 'CD PROJEKT RED',
     releaseYear: '2020',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Night City Story.',
     coverUrl: getPsnGameCoverUrl('Cyberpunk 2077')
   },
   {
@@ -219,7 +219,7 @@ export const DEFAULT_GAMES = [
     status: 'Playing',
     publisher: 'Blizzard Entertainment',
     releaseYear: '2023',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Endgame Grind.',
     coverUrl: getPsnGameCoverUrl('Diablo IV')
   },
   {
@@ -233,7 +233,7 @@ export const DEFAULT_GAMES = [
     status: 'Completed',
     publisher: 'Warner Bros. Games',
     releaseYear: '2023',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Year 5 Story Completed.',
     coverUrl: getPsnGameCoverUrl('Hogwarts Legacy')
   },
   {
@@ -247,7 +247,7 @@ export const DEFAULT_GAMES = [
     status: 'Mastered',
     publisher: 'CD PROJEKT RED',
     releaseYear: '2015',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Complete Edition Mastered.',
     coverUrl: getPsnGameCoverUrl('The Witcher 3: Wild Hunt')
   },
   {
@@ -261,7 +261,7 @@ export const DEFAULT_GAMES = [
     status: 'Playing',
     publisher: 'Electronic Arts',
     releaseYear: '2024',
-    notes: 'Real PlayStation Account Data.',
+    notes: 'Career & Ultimate Team.',
     coverUrl: getPsnGameCoverUrl('EA SPORTS FC™ 25')
   }
 ];

@@ -25,7 +25,7 @@ export const Bookcase = ({
   glassDoorsEnabled = false,
   glassDoors,
   floorLayouts = {},
-  vaultTitle = "DOR SEGAL'S DIGITAL VAULT",
+  vaultTitle = "MY DIGITAL COLLECTION VAULT",
   onToggleFloorMode,
   onCycleGameFacing,
   onSelectGame,
