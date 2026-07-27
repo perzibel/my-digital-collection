@@ -1,7 +1,8 @@
-/**
-  High-Res 600x900 Vertical Box Art Dictionary for PlayStation Games
- */
+import { generateProceduralCoverDataUrl } from './coverGenerator';
 
+/**
+ * High-Res 600x900 Vertical Box Art Dictionary for PlayStation & PC Games
+ */
 export const PSN_COVER_ART_DATABASE = {
   "rise of the ronin": "https://media.rawg.io/media/games/0d3/0d3b6f254b1f4864190c2a29c7d42cfd.jpg",
   "final fantasy xvi": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1831540/library_600x900.jpg",
@@ -52,13 +53,43 @@ export const PSN_COVER_ART_DATABASE = {
   "crisis core –final fantasy vii– reunion": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1608070/library_600x900.jpg",
   "remnant 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282100/library_600x900.jpg",
   "monster hunter rise": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1446780/library_600x900.jpg",
-  "bloodborne": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80",
-  "demon's souls": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
-  "silent hill 2": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80"
+  "bloodborne": "https://media.rawg.io/media/games/214/214b29a13c364c77b674e359a997a659.jpg",
+  "demon's souls": "https://media.rawg.io/media/games/6a3/6a3a411516eec28d39e3ec015a995642.jpg",
+  "silent hill 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2124490/library_600x900.jpg",
+  "elden ring": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg",
+  "stellar blade": "https://media.rawg.io/media/games/0d3/0d3b6f254b1f4864190c2a29c7d42cfd.jpg",
+  "black myth: wukong": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900.jpg",
+  "astro bot": "https://media.rawg.io/media/games/11f/11f592652b313ef02b1154564c76b92f.jpg",
+  "the last of us part i": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888930/library_600x900.jpg",
+  "the last of us part ii remastered": "https://media.rawg.io/media/games/909/909970d421d011fbcf6e51147576a8d6.jpg",
+  "ratchet & clank: rift apart": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1895860/library_600x900.jpg",
+  "returnal": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1649240/library_600x900.jpg",
+  "death stranding director's cut": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/library_600x900.jpg",
+  "persona 5 royal": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1687950/library_600x900.jpg",
+  "final fantasy vii rebirh": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2308810/library_600x900.jpg",
+  "final fantasy vii remake intergrade": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1462040/library_600x900.jpg",
+  "tekken 8": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1778820/library_600x900.jpg",
+  "street fighter 6": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1364780/library_600x900.jpg",
+  "helldivers 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/library_600x900.jpg",
+  "resident evil 4 remake": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg",
+  "resident evil village": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/library_600x900.jpg",
+  "dead space remake": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1698200/library_600x900.jpg",
+  "alan wake ii": "https://media.rawg.io/media/games/63f/63f1737be26a2f7c00e1ec0ffbfaed38.jpg",
+  "baldur's gate 3": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_600x900.jpg",
+  "armored core vi: fires of rubicon": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888160/library_600x900.jpg",
+  "grand theft auto v": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/library_600x900.jpg",
+  "red dead redemption 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/library_600x900.jpg",
+  "it takes two": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/library_600x900.jpg",
+  "dead island 2": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/934700/library_600x900.jpg",
+  "atomic heart": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/library_600x900.jpg",
+  "stray": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1332010/library_600x900.jpg",
+  "gran turismo 7": "https://media.rawg.io/media/games/25b/25b3064d50937a0df452140a7cf61081.jpg"
 };
 
-export const getPsnGameCoverUrl = (gameTitle, rawImageUrl) => {
-  if (!gameTitle) return rawImageUrl;
+export const getPsnGameCoverUrl = (gameTitle, rawImageUrl, platform = 'PS5') => {
+  if (!gameTitle) {
+    return rawImageUrl || generateProceduralCoverDataUrl('PlayStation Game', platform);
+  }
 
   const lower = gameTitle.toLowerCase().trim();
 
@@ -74,11 +105,11 @@ export const getPsnGameCoverUrl = (gameTitle, rawImageUrl) => {
     }
   }
 
-  // If raw image URL is valid non-placeholder
-  if (rawImageUrl && !rawImageUrl.includes('placeholder')) {
+  // If raw image URL is a valid non-placeholder http link
+  if (rawImageUrl && !rawImageUrl.includes('placeholder') && rawImageUrl.startsWith('http')) {
     return rawImageUrl;
   }
 
-  // Fallback high-res gaming cover
-  return 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80';
+  // Procedurally generated crisp 600x900 cover art
+  return generateProceduralCoverDataUrl(gameTitle, platform);
 };

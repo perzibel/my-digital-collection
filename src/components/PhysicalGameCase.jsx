@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Trophy, Star, Clock, RefreshCw } from 'lucide-react';
+import { generateProceduralCoverDataUrl } from '../utils/coverGenerator';
 
 export const PhysicalGameCase = ({
   game,
@@ -10,6 +11,7 @@ export const PhysicalGameCase = ({
   onDragStart
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   // Platform Case Styling Tokens
   const getPlatformStyle = (platform) => {
@@ -101,6 +103,10 @@ export const PhysicalGameCase = ({
     if (onDragStart) onDragStart(e, game);
   };
 
+  const displayCoverUrl = imgError || !game.coverUrl
+    ? generateProceduralCoverDataUrl(game.title, game.platform)
+    : game.coverUrl;
+
   return (
     <div 
       className={`physical-game-case-container view-mode-${currentFacing}`}
@@ -169,13 +175,11 @@ export const PhysicalGameCase = ({
 
           <div className="front-cover-art-box">
             <img 
-              src={game.coverUrl} 
+              src={displayCoverUrl} 
               alt={game.title}
               className="front-cover-img"
               loading="lazy"
-              onError={(e) => {
-                e.target.src = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80';
-              }}
+              onError={() => setImgError(true)}
             />
 
             <div className="front-case-glare" />
