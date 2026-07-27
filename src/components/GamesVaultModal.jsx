@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Search, Database, Plus, Check, Gamepad2, RotateCcw } from 'lucide-react';
+import { X, Search, Database, Plus, Check, Gamepad2, RotateCcw, Zap, Tag } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export const GamesVaultModal = ({
@@ -7,6 +7,8 @@ export const GamesVaultModal = ({
   vaultCatalog = [],
   activeBookcaseGames = [],
   onAddGameToFloor,
+  onAddAllVaultToBookcase,
+  onUpdateGameStatus,
   onRestoreDemoLibrary
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -39,7 +41,20 @@ export const GamesVaultModal = ({
 
   const handlePlaceOnShelf = (game, targetFloor) => {
     onAddGameToFloor(game, targetFloor);
-    confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+    confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
+  };
+
+  const handlePlaceAllOnShelves = () => {
+    if (onAddAllVaultToBookcase) {
+      onAddAllVaultToBookcase(vaultCatalog);
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
+    }
+  };
+
+  const handleStatusChange = (game, newStatus) => {
+    if (onUpdateGameStatus) {
+      onUpdateGameStatus(game.id, newStatus);
+    }
   };
 
   const handleRestore = () => {
@@ -51,7 +66,7 @@ export const GamesVaultModal = ({
 
   return (
     <div className="modal-backdrop-overlay" onClick={onClose}>
-      <div className="vault-modal-card" style={{ maxWidth: '900px', width: '92vw', maxHeight: '88vh', display: 'flex', flexDirection: 'column' }} onClick={e => e.stopPropagation()}>
+      <div className="vault-modal-card" style={{ maxWidth: '960px', width: '94vw', maxHeight: '90vh', display: 'flex', flexDirection: 'column' }} onClick={e => e.stopPropagation()}>
         
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1.25rem 1.5rem', borderBottom: '1px solid rgba(255,255,255,0.1)', background: 'rgba(15,23,42,0.6)' }}>
@@ -60,7 +75,7 @@ export const GamesVaultModal = ({
             <div>
               <h2 style={{ margin: 0, fontSize: '1.25rem', color: '#fff', fontWeight: 700 }}>Games Vault & Stored Catalog</h2>
               <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8' }}>
-                All {vaultCatalog.length} games found across your PlayStation and Steam accounts. Click to place onto any shelf!
+                All {vaultCatalog.length} games found across your PlayStation and Steam accounts.
               </p>
             </div>
           </div>
@@ -69,11 +84,11 @@ export const GamesVaultModal = ({
           </button>
         </div>
 
-        {/* Filter Toolbar */}
+        {/* Filter & Action Toolbar */}
         <div style={{ padding: '1rem 1.5rem', background: 'rgba(0,0,0,0.2)', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
           
           {/* Search Box */}
-          <div style={{ position: 'relative', flex: '1', minWidth: '220px' }}>
+          <div style={{ position: 'relative', flex: '1', minWidth: '200px' }}>
             <Search className="w-4 h-4 text-gray-400" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
             <input 
               type="text" 
@@ -106,24 +121,20 @@ export const GamesVaultModal = ({
             ))}
           </div>
 
-          {/* Floor Target Selection */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', color: '#cbd5e1' }}>
-            <span>Target Shelf:</span>
-            <select
-              value={selectedFloor}
-              onChange={e => setSelectedFloor(Number(e.target.value))}
-              style={{ background: 'rgba(30,41,59,0.9)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', borderRadius: '6px', padding: '0.35rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer' }}
-            >
-              <option value={0}>Floor 1 (Top Shelf)</option>
-              <option value={1}>Floor 2 (Middle-Upper)</option>
-              <option value={2}>Floor 3 (Middle-Lower)</option>
-              <option value={3}>Floor 4 (Bottom Shelf)</option>
-            </select>
-          </div>
+          {/* Action: Place ALL Games onto Bookcase Shelves */}
+          <button
+            onClick={handlePlaceAllOnShelves}
+            className="cyber-btn cyber-btn-primary"
+            style={{ padding: '0.5rem 1rem', fontSize: '0.82rem' }}
+            title="Place all games in vault across bookcase shelves automatically!"
+          >
+            <Zap className="w-4 h-4 mr-1.5 inline text-amber-300" />
+            Place ALL ({vaultCatalog.length}) Games on Bookcase
+          </button>
         </div>
 
-        {/* Vault Catalog List */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '1.25rem 1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '1rem' }}>
+        {/* Vault Catalog Grid */}
+        <div style={{ flex: 1, overflowY: 'auto', padding: '1.25rem 1.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '1rem' }}>
           {filteredGames.length === 0 ? (
             <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '3rem 1rem', color: '#94a3b8' }}>
               <Gamepad2 className="w-12 h-12 text-gray-600 mb-2 mx-auto" />
@@ -157,7 +168,7 @@ export const GamesVaultModal = ({
                   <img 
                     src={game.coverUrl} 
                     alt={game.title}
-                    style={{ width: '52px', height: '74px', objectFit: 'cover', borderRadius: '6px', flexShrink: 0, boxShadow: '0 4px 8px rgba(0,0,0,0.4)' }} 
+                    style={{ width: '54px', height: '76px', objectFit: 'cover', borderRadius: '6px', flexShrink: 0, boxShadow: '0 4px 8px rgba(0,0,0,0.4)' }} 
                   />
 
                   <div style={{ flex: 1, minWidth: 0 }}>
@@ -165,15 +176,40 @@ export const GamesVaultModal = ({
                       {game.title}
                     </h4>
 
-                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '8px' }}>
+                    <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '6px' }}>
                       <span style={{ fontSize: '0.7rem', padding: '2px 6px', background: game.platform.startsWith('PS') ? '#0072ce' : '#1b2838', color: '#fff', borderRadius: '4px', fontWeight: 600 }}>
                         {game.platform}
                       </span>
                       {game.playtime > 0 && (
-                        <span style={{ fontSize: '0.7rem', color: '#cbd5e1' }}>
+                        <span style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700 }}>
                           {game.playtime}h
                         </span>
                       )}
+                    </div>
+
+                    {/* Quick Status Dropdown */}
+                    <div style={{ marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <Tag className="w-3 h-3 text-cyan-400" />
+                      <select
+                        value={game.status || 'Playing'}
+                        onChange={(e) => handleStatusChange(game, e.target.value)}
+                        style={{
+                          background: '#0f172a',
+                          color: game.status === 'Mastered' ? '#f59e0b' : (game.status === 'Completed' ? '#10b981' : '#00f0ff'),
+                          border: '1px solid rgba(255,255,255,0.15)',
+                          borderRadius: '4px',
+                          padding: '1px 4px',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        <option value="Playing">🎮 Currently Playing</option>
+                        <option value="Completed">✅ Completed</option>
+                        <option value="Mastered">🏆 Mastered (100%)</option>
+                        <option value="Backlog">📦 Backlog</option>
+                        <option value="Wishlist">⭐ Wishlist</option>
+                      </select>
                     </div>
 
                     {onShelf ? (

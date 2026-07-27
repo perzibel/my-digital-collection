@@ -216,8 +216,16 @@ export default function App() {
   const handleImportGames = (newGames) => {
     if (!newGames || newGames.length === 0) return;
 
+    // Calculate required floors if needed
+    const totalCount = newGames.length + games.length;
+    const requiredFloors = Math.max(floorsCount, Math.ceil(totalCount / 10));
+    if (requiredFloors > floorsCount) {
+      setFloorsCount(requiredFloors);
+      saveFloorsCount(requiredFloors);
+    }
+
     const distributedGames = newGames.map((game, idx) => {
-      const assignedFloor = game.floorIndex !== undefined ? game.floorIndex : (idx % floorsCount);
+      const assignedFloor = game.floorIndex !== undefined ? game.floorIndex : (idx % requiredFloors);
       return {
         ...game,
         floorIndex: assignedFloor
@@ -239,7 +247,28 @@ export default function App() {
     });
   };
 
-  // Add game from Vault Catalog to specific shelf floor
+  // Place ALL Vault Catalog games onto Bookcase Shelves
+  const handleAddAllVaultToBookcase = (catalogToPlace) => {
+    if (!catalogToPlace || catalogToPlace.length === 0) return;
+
+    const requiredFloors = Math.max(floorsCount, Math.ceil(catalogToPlace.length / 10));
+    if (requiredFloors > floorsCount) {
+      setFloorsCount(requiredFloors);
+      saveFloorsCount(requiredFloors);
+    }
+
+    const bookcaseGames = catalogToPlace.map((item, idx) => ({
+      ...item,
+      id: `shelf-${Date.now()}-${idx}`,
+      floorIndex: idx % requiredFloors,
+      caseFacing: 'spine'
+    }));
+
+    setGames(bookcaseGames);
+    saveStoredGames(bookcaseGames);
+  };
+
+  // Add single game from Vault Catalog to specific shelf floor
   const handleAddGameToFloor = (vaultGame, targetFloor) => {
     const newBookcaseGame = {
       ...vaultGame,
@@ -255,9 +284,16 @@ export default function App() {
     });
   };
 
+  // Update Game Status directly
+  const handleUpdateGameStatus = (gameId, newStatus) => {
+    setGames(prev => prev.map(g => g.id === gameId ? { ...g, status: newStatus } : g));
+    setVaultCatalog(prev => prev.map(g => g.id === gameId ? { ...g, status: newStatus } : g));
+  };
+
   // Update Game Details
   const handleUpdateGame = (updatedGame) => {
     setGames(prev => prev.map(g => g.id === updatedGame.id ? updatedGame : g));
+    setVaultCatalog(prev => prev.map(g => g.id === updatedGame.id ? updatedGame : g));
     setSelectedGame(updatedGame);
   };
 
@@ -346,6 +382,8 @@ export default function App() {
           vaultCatalog={vaultCatalog}
           activeBookcaseGames={games}
           onAddGameToFloor={handleAddGameToFloor}
+          onAddAllVaultToBookcase={handleAddAllVaultToBookcase}
+          onUpdateGameStatus={handleUpdateGameStatus}
           onRestoreDemoLibrary={handleRestoreDemoLibrary}
         />
       )}
