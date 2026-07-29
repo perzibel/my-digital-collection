@@ -1,0 +1,14 @@
+{
+  "appId": "com.mydigitalcollection.app",
+  "appName": "My Digital Collection",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorCookies": {
+      "enabled": true
+    }
+  }
+}

@@ -1012,3 +1012,23 @@ input, select, textarea, button {
   color: #94a3b8;
   margin: 0;
 }
+
+/* Native Mobile Safe-Area & Touch Support (iOS & Android) */
+@supports (padding-top: env(safe-area-inset-top)) {
+  .controls-header-bar {
+    padding-top: calc(0.75rem + env(safe-area-inset-top));
+  }
+  .app-root-wrapper {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.bookcase-viewport-container {
+  -webkit-overflow-scrolling: touch;
+}
+
