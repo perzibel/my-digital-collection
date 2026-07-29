@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Trophy, Star, Clock, RefreshCw } from 'lucide-react';
+import { Trophy, Star, Clock, RefreshCw, ArrowLeftRight } from 'lucide-react';
 import { generateProceduralCoverDataUrl } from '../utils/coverGenerator';
 
 export const PhysicalGameCase = ({
@@ -7,11 +7,13 @@ export const PhysicalGameCase = ({
   viewMode = 'spine', // 'spine' | 'front' | 'back'
   onSelectGame,
   onCycleFacing, // Function to cycle per-game facing mode
-  isDynamicFloor = false,
+  onMoveGameToFloor,
+  totalFloorsCount = 4,
   onDragStart
 }) => {
   const [isHovered, setIsHovered] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const [showMoveMenu, setShowMoveMenu] = useState(false);
 
   // Platform Case Styling Tokens
   const getPlatformStyle = (platform) => {
@@ -99,34 +101,102 @@ export const PhysicalGameCase = ({
   };
 
   const handleDragStartInternal = (e) => {
+    e.dataTransfer.effectAllowed = 'move';
     e.dataTransfer.setData('text/plain', JSON.stringify({ gameId: game.id, fromFloor: game.floorIndex }));
     if (onDragStart) onDragStart(e, game);
+  };
+
+  const handleMoveToFloorClick = (e, targetFloorIdx) => {
+    e.stopPropagation();
+    if (onMoveGameToFloor) {
+      onMoveGameToFloor(game.id, targetFloorIdx);
+    }
+    setShowMoveMenu(false);
   };
 
   const displayCoverUrl = imgError || !game.coverUrl
     ? generateProceduralCoverDataUrl(game.title, game.platform)
     : game.coverUrl;
 
+  const availableMoveFloors = Array.from({ length: totalFloorsCount }, (_, i) => i);
+
   return (
     <div 
       className={`physical-game-case-container view-mode-${currentFacing}`}
       onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onMouseLeave={() => { setIsHovered(false); setShowMoveMenu(false); }}
       onClick={handleCaseClick}
       draggable={true}
       onDragStart={handleDragStartInternal}
       style={{ cursor: 'grab', position: 'relative', userSelect: 'none' }}
     >
 
-      {/* Futuristic Cyberpunk Rotate Button Overlay on Hover */}
-      {isHovered && isDynamicFloor && (
-        <button
-          onClick={handleFacingToggle}
-          title="Rotate facing (Spine ↔ Front ↔ Back)"
-          className="cyber-rotate-badge"
+      {/* 1. ROTATE FACING BADGE (Always available on hover in BOTH Uniform and Dynamic views!) */}
+      {isHovered && (
+        <div style={{ position: 'absolute', top: '-12px', right: '-6px', zIndex: 60, display: 'flex', gap: '4px' }}>
+          <button
+            onClick={handleFacingToggle}
+            title="Rotate facing (Spine ↔ Front ↔ Back)"
+            className="cyber-rotate-badge"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-cyan-400" />
+          </button>
+
+          {/* Quick Move Floor Button for Mobile & Desktop Drag-and-Drop alternative */}
+          <button
+            onClick={(e) => { e.stopPropagation(); setShowMoveMenu(prev => !prev); }}
+            title="Move game to another shelf floor"
+            className="cyber-rotate-badge"
+            style={{ borderColor: '#8b5cf6', color: '#a78bfa' }}
+          >
+            <ArrowLeftRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
+
+      {/* Quick Move Floor Popover Menu */}
+      {showMoveMenu && (
+        <div 
+          className="quick-move-popover"
+          style={{
+            position: 'absolute',
+            top: '20px',
+            right: '-10px',
+            zIndex: 100,
+            background: '#0f172a',
+            border: '1px solid #8b5cf6',
+            borderRadius: '8px',
+            padding: '6px',
+            boxShadow: '0 8px 25px rgba(0,0,0,0.8)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            minWidth: '110px'
+          }}
+          onClick={(e) => e.stopPropagation()}
         >
-          <RefreshCw className="w-3.5 h-3.5 text-cyan-400" />
-        </button>
+          <div style={{ fontSize: '0.68rem', color: '#a78bfa', fontWeight: 700, padding: '2px 4px', textAlign: 'center' }}>
+            Move to Shelf:
+          </div>
+          {availableMoveFloors.map(floorIdx => (
+            <button
+              key={floorIdx}
+              onClick={(e) => handleMoveToFloorClick(e, floorIdx)}
+              style={{
+                background: game.floorIndex === floorIdx ? 'rgba(139, 92, 246, 0.4)' : 'rgba(255,255,255,0.05)',
+                border: 'none',
+                color: '#fff',
+                fontSize: '0.74rem',
+                padding: '4px 8px',
+                borderRadius: '4px',
+                cursor: 'pointer',
+                textAlign: 'left'
+              }}
+            >
+              Shelf #{floorIdx + 1} {game.floorIndex === floorIdx ? '(Current)' : ''}
+            </button>
+          ))}
+        </div>
       )}
 
       {/* 1. SPINE VIEW MODE (Slender 18px 3D Physical Spine) */}
@@ -210,7 +280,7 @@ export const PhysicalGameCase = ({
 
             <div style={{ background: 'rgba(0,0,0,0.4)', padding: '6px', borderRadius: '6px', fontSize: '0.7rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '2px' }}>
-                <span style={{ color: '#94a3b8' }}>Logged Playtime:</span>
+                <span style={{ color: '#94a3b8' }}>Real Logged Time:</span>
                 <span style={{ fontWeight: 700, color: '#fff' }}>{game.playtime || 0} Hours</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>

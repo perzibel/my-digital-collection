@@ -25,7 +25,9 @@ export const Shelf = ({
 
   const handleDragOver = (e) => {
     e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
+    if (e.dataTransfer) {
+      e.dataTransfer.dropEffect = 'move';
+    }
     setIsDragOver(true);
   };
 
@@ -135,7 +137,7 @@ export const Shelf = ({
               gap: '4px',
               transition: 'all 0.2s ease'
             }}
-            title={isDynamicFloor ? 'Dynamic View active: Click to set uniform view' : 'Uniform View active: Click to enable per-game custom facing (Spine/Front/Back)'}
+            title={isDynamicFloor ? 'Dynamic Custom View active: Per-game custom facing enabled' : 'Uniform View active: Click to toggle custom facing mode'}
           >
             <Sliders className="w-3.5 h-3.5" />
             {isDynamicFloor ? 'Dynamic Custom View' : 'Uniform View'}
@@ -164,7 +166,7 @@ export const Shelf = ({
 
         {games.length === 0 ? (
           <div style={{ width: '100%', textAlign: 'center', padding: '2.5rem 0', color: 'rgba(255,255,255,0.3)', fontSize: '0.85rem' }}>
-            Empty Shelf. Drag & drop games here or add from Games Vault!
+            Empty Shelf. Drag & drop games here or tap ⇄ Move to place games!
           </div>
         ) : (
           games.map((game, idx) => (
@@ -174,6 +176,8 @@ export const Shelf = ({
               viewMode={isDynamicFloor ? (game.caseFacing || 'spine') : viewMode}
               onSelectGame={onSelectGame}
               onCycleFacing={onCycleGameFacing}
+              onMoveGameToFloor={onMoveGameToFloor}
+              totalFloorsCount={totalFloorsCount}
               isDynamicFloor={isDynamicFloor}
             />
           ))

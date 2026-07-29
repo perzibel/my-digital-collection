@@ -174,9 +174,18 @@ export default function App() {
 
   // Cycle individual Game Facing Mode ('spine' -> 'front' -> 'back' -> 'spine')
   const handleCycleGameFacing = (gameId) => {
+    const targetGame = games.find(g => g.id === gameId);
+    if (targetGame) {
+      const targetFloorIdx = targetGame.floorIndex;
+      setFloorLayouts(prev => ({
+        ...prev,
+        [targetFloorIdx]: { mode: 'dynamic' }
+      }));
+    }
+
     setGames(prev => prev.map(g => {
       if (g.id === gameId) {
-        const currentFacing = g.caseFacing || 'spine';
+        const currentFacing = g.caseFacing || viewMode;
         let nextFacing = 'front';
         if (currentFacing === 'spine') nextFacing = 'front';
         else if (currentFacing === 'front') nextFacing = 'back';

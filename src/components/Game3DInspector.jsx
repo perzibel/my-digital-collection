@@ -156,10 +156,23 @@ export const Game3DInspector = ({
                 </div>
 
                 <div className="info-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', margin: '1.25rem 0' }}>
-                  <div className="stat-card" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.75rem', borderRadius: '8px', textAlign: 'center' }}>
+                  <div className="stat-card" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.65rem 0.4rem', borderRadius: '8px', textAlign: 'center' }}>
                     <Clock className="w-5 h-5 text-cyan-400 mb-1 mx-auto" />
-                    <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#fff' }}>{game.playtime} hrs</div>
-                    <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Play Time</div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2px' }}>
+                      <input 
+                        type="number"
+                        value={editPlaytime}
+                        onChange={(e) => {
+                          const val = Number(e.target.value);
+                          setEditPlaytime(val);
+                          onUpdateGame({ ...game, playtime: val });
+                        }}
+                        style={{ width: '55px', background: '#0f172a', border: '1px solid #00f0ff', color: '#fff', fontSize: '0.9rem', fontWeight: 800, textAlign: 'center', borderRadius: '4px', padding: '1px 2px' }}
+                        title="Click to edit real hours logged"
+                      />
+                      <span style={{ fontSize: '0.8rem', color: '#00f0ff', fontWeight: 700 }}>h</span>
+                    </div>
+                    <div style={{ fontSize: '0.7rem', color: '#94a3b8', marginTop: '2px' }}>Play Time</div>
                   </div>
 
                   <div className="stat-card" style={{ background: 'rgba(255,255,255,0.05)', padding: '0.75rem', borderRadius: '8px', textAlign: 'center' }}>
